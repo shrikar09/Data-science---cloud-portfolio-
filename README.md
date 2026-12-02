@@ -6,4 +6,6 @@
 | [Containerised health service](service-health/) | Liveness, readiness and graceful shutdown |
 | [Request availability and error budgets](incident-slo/) | Service-level objectives and request-weighted availability |
 
+| [Medical Procurement ERP](medical-procurement/) | Role-based workflows, stock transactions and container packaging |
+
 These are self-contained examples. The forecasting notebook uses UCI bike rental data. The original ticket sales script uses synthetic data.
