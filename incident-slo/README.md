@@ -17,3 +17,7 @@ of the budget is consumed, and the budget is exceeded by three failures.
 Before using production exports, ensure each row represents a distinct
 window and uses the same definition of failure. The CLI sums the supplied
 windows and does not infer the reporting period or detect duplicated windows.
+
+## Public traffic case study
+
+[Open the error-budget notebook](error-budget.ipynb) to examine how observed Wikimedia traffic volumes affect the budget for a hypothetical incident. The failure count and target are modelling assumptions. Open in Google Colab from GitHub or install `jupyterlab` and `'matplotlib>=3.6,<4'` into a local Python environment, then run all cells. The cells ran in a fresh Python process and generated both charts. Jupyter kernel and Colab execution were not verified.

@@ -4,7 +4,7 @@
 | --- | --- |
 | [Ticket demand forecasting](ticket-demand/) | [Public-data Python notebook](ticket-demand/demand-forecasting.ipynb) with chronological evaluation and a weekly baseline |
 | [Containerised health service](service-health/) | Liveness, readiness and [traffic-based load-test planning](service-health/traffic-readiness.ipynb) |
-| [Request availability and error budgets](incident-slo/) | Service-level objectives and request-weighted availability |
+| [Request availability and error budgets](incident-slo/) | [Error-budget scenario notebook](incident-slo/error-budget.ipynb) and request-weighted availability CLI |
 | [Medical Procurement ERP](medical-procurement/) | Role-based workflows, stock transactions and container packaging |
 
 These are self-contained examples. The forecasting notebook uses UCI bike rental data. The original ticket sales script uses synthetic data.
