@@ -6,5 +6,6 @@
 | [Containerised health service](service-health/) | Liveness, readiness and [traffic-based load-test planning](service-health/traffic-readiness.ipynb) |
 | [Request availability and error budgets](incident-slo/) | [Error-budget scenario notebook](incident-slo/error-budget.ipynb) and request-weighted availability CLI |
 | [Medical Procurement ERP](medical-procurement/) | Role-based workflows, stock transactions and container packaging |
+| [Retail cancellations and sales exposure](retail-cancellations/) | Monthly cancellation value and sales-adjusted comparisons using public invoice data |
 
 These are self-contained examples. The forecasting notebook uses UCI bike rental data. The original ticket sales script uses synthetic data.
