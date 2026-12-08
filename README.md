@@ -8,5 +8,6 @@
 | [Medical Procurement ERP](medical-procurement/) | Role-based workflows, stock transactions and container packaging |
 | [Retail cancellations and sales exposure](retail-cancellations/) | Monthly cancellation value and sales-adjusted comparisons using public invoice data |
 | [Household appliance demand](appliance-demand/) | Hourly electricity profiles and weekday–weekend comparison using metered data |
+| [Scanned document block routing](ocr-routing/) | Imbalanced classification, grouped holdout and model error analysis |
 
 These are self-contained examples. The forecasting notebook uses UCI bike rental data. The original ticket sales script uses synthetic data.
