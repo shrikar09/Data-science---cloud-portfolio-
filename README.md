@@ -9,5 +9,6 @@
 | [Retail cancellations and sales exposure](retail-cancellations/) | Monthly cancellation value and sales-adjusted comparisons using public invoice data |
 | [Household appliance demand](appliance-demand/) | Hourly electricity profiles and weekday–weekend comparison using metered data |
 | [Scanned document block routing](ocr-routing/) | Imbalanced classification, grouped holdout and model error analysis |
+| [Airfoil noise estimation](airfoil-noise/) | Regression against a median baseline with wind-tunnel test settings held out |
 
 These are self-contained examples. The forecasting notebook uses UCI bike rental data. The original ticket sales script uses synthetic data.
