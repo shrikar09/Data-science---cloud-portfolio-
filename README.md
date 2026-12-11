@@ -11,5 +11,6 @@
 | [Scanned document block routing](ocr-routing/) | Imbalanced classification, grouped holdout and model error analysis |
 | [Airfoil noise estimation](airfoil-noise/) | Regression against a median baseline with wind-tunnel test settings held out |
 | [Rain and Seoul bike rental demand](seoul-bike-weather/) | Weather comparisons matched by season, hour and day type |
+| [Vinho Verde sensory scores](wine-quality/) | Stratified score comparisons with sample sizes shown |
 
 These are self-contained examples. The forecasting notebook uses UCI bike rental data. The original ticket sales script uses synthetic data.
