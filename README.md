@@ -12,5 +12,6 @@
 | [Airfoil noise estimation](airfoil-noise/) | Regression against a median baseline with wind-tunnel test settings held out |
 | [Rain and Seoul bike rental demand](seoul-bike-weather/) | Weather comparisons matched by season, hour and day type |
 | [Vinho Verde sensory scores](wine-quality/) | Stratified score comparisons with sample sizes shown |
+| [Air-quality telemetry completeness](air-quality-coverage/) | Missing-value handling, monthly coverage and consecutive gaps |
 
 These are self-contained examples. The forecasting notebook uses UCI bike rental data. The original ticket sales script uses synthetic data.
