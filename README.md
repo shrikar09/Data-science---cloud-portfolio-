@@ -15,3 +15,8 @@
 | [Air-quality telemetry completeness](air-quality-coverage/) | Missing-value handling, monthly coverage and consecutive gaps |
 
 These are self-contained examples. The forecasting notebook uses UCI bike rental data. The original ticket sales script uses synthetic data.
+
+
+## Automated verification
+
+Run `python -m unittest discover -s tests -v` from the repository root. Tests cover HTTP liveness/readiness behaviour, request-weighted error-budget arithmetic and chronological forecasting with deterministic fixtures. The workflow also builds the service-health container and checks its HTTP endpoints in a temporary GitHub Actions runner. This is a CI smoke deployment, not evidence of a production AWS deployment. [Workflow runs](https://github.com/shrikar09/Data-science---cloud-portfolio-/actions).
