@@ -1,0 +1,16 @@
+{
+  "observed_at_utc": "2026-12-31T00:18:58.834485+00:00",
+  "url": "https://digit-inference-lab.vercel.app/model.json",
+  "status": 200,
+  "artifact_version": "digits-b95127048b84",
+  "artifact_sha256": "2af5ccaeb4282559a54dccd53461ea5fc05d9a5f18edb07349f130337a5bcb9f",
+  "download_ms": 4452.84,
+  "holdout_accuracy": 0.9777777777777777,
+  "holdout_macro_f1": 0.9776411985388958,
+  "holdout_rows": 450,
+  "mean_pixel_shift": 0.01847972345953952,
+  "pixel_shift_alert_threshold": 1,
+  "local_inference_p95_ms": 0.002335,
+  "passed": true,
+  "scope": "labelled fixed holdout and downloaded artifact; not live-user drift, production inference latency or an uptime SLA"
+}

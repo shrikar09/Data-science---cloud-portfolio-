@@ -46,6 +46,10 @@ python -m http.server 8080 --directory public
 
 Training logs parameters, accuracy, F1, log loss, baseline and the complete portable artifact to a local MLflow tracking directory. The artifact is identified by a hash of the fitted weights, not by the run identifier. A fresh run receives a different run ID. The default MLflow file tracking store is local; no shared production MLflow server is asserted. The model is versioned in Git, with the full experiment logs uploaded as CI artifacts. CI trains an isolated candidate, evaluates it against explicit gates and does not automatically promote it to production.
 
+## Verified live model evidence
+
+The first [live artifact and holdout probe](evidence/live-monitor.json) on 31 December 2026 returned HTTP 200, matched the deployed model artifact byte-for-byte, and independently reproduced the 97.78% accuracy on all 450 held-out rows. The [training and MLflow CI run](https://github.com/shrikar09/Data-science---cloud-portfolio-/actions/runs/52869100964) succeeded and produced the experiment artifact. The measured download time includes the network/proxy, while inference time was measured locally, not on a production inference server.
+
 ## Monitoring
 
 The app counts local predictions, low model scores and measures browser inference latency. No central user telemetry or live-user drift claims are made. Run `python monitor.py` to download the live model, verify its exact content and rerun the 450-row holdout, calculate mean pixel shift against training and measure local inference latency. Its labelled fixed holdout is a regression monitor, not a substitute for fresh labelled user data. MLflow and CI tracking are reproducible on the pinned package versions.
