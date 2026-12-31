@@ -1,0 +1,63 @@
+name: Digit model training and verification
+on:
+  push:
+    paths: ['digit-inference/**', '.github/workflows/digit-mlops.yml']
+  pull_request:
+    paths: ['digit-inference/**', '.github/workflows/digit-mlops.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: digit-inference
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements.txt
+      - run: python verify.py && node tests/inference.test.mjs
+      - run: |
+          python train.py
+          python verify.py
+          node tests/inference.test.mjs
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: digit-model-mlflow-run
+          path: |
+            digit-inference/mlruns/
+            digit-inference/public/model.json
+          retention-days: 14
+  monitor:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: digit-inference
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python monitor.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-model-monitor
+          path: digit-inference/monitor-result.json
+          retention-days: 14

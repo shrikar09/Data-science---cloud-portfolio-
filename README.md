@@ -2,6 +2,7 @@
 
 | Project | What it demonstrates |
 | --- | --- |
+| [DigitLab trained-model inference](digit-inference/) | [Live browser inference](https://digit-inference-lab.vercel.app/), real fitted weights, 97.78% held-out accuracy, MLflow tracking and model verification |
 | [Ticket demand forecasting](ticket-demand/) | [Public-data Python notebook](ticket-demand/demand-forecasting.ipynb) with chronological evaluation and a weekly baseline |
 | [Containerised health service](service-health/) | Liveness, readiness and [traffic-based load-test planning](service-health/traffic-readiness.ipynb) |
 | [Request availability and error budgets](incident-slo/) | [Error-budget scenario notebook](incident-slo/error-budget.ipynb) and request-weighted availability CLI |
