@@ -17,5 +17,12 @@ jobs:
           docker build -t portfolio-health ./service-health
           docker run -d --name portfolio-health -p 127.0.0.1:18080:8080 portfolio-health
           trap 'docker logs portfolio-health; docker rm -f portfolio-health' EXIT
-          curl --fail --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:18080/live
-          curl --fail http://127.0.0.1:18080/ready
+          ready=0
+          for attempt in $(seq 1 30); do
+            if curl --silent --show-error --fail --max-time 2 http://127.0.0.1:18080/live && curl --silent --show-error --fail --max-time 2 http://127.0.0.1:18080/ready; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          test "$ready" = 1
